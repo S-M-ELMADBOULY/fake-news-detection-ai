@@ -1,142 +1,146 @@
-# 📰 Fake News Detection using Machine Learning
+Fake News Detection AI
 
-This project is a complete **Fake News Detection system** built using **Machine Learning and Natural Language Processing (NLP)**.  
-The model classifies news articles as **Real** or **Fake** based on their textual content.
-
----
-
-## 🚀 Project Overview
-
-Fake news has become a serious problem in the digital world.  
-This project demonstrates how **text preprocessing, TF-IDF feature extraction, and machine learning models** can be used to automatically detect fake news articles.
+A machine learning project that detects whether a news article is Real or Fake using Natural Language Processing (NLP) techniques and classical ML models.
 
 The project includes:
-- Data preprocessing and cleaning
-- Feature extraction using TF-IDF
-- Model training and evaluation
-- Saving trained models for reuse
+	-	Data preprocessing and feature extraction (TF-IDF)
+	-	Multiple ML models comparison
+	-	A clean and interactive Web Interface built with Streamlit (English and Arabic)
 
----
+⸻
 
-## 🧠 Machine Learning Pipeline
+Project Overview
 
-1. **Data Loading**
-   - Load real and fake news datasets from CSV files
+Fake news has become a serious problem in digital media.
+This project aims to classify news articles as Real or Fake based on their textual content.
 
-2. **Text Cleaning**
-   - Convert text to lowercase
-   - Remove punctuation and special characters
-   - Remove stopwords
+Key features:
+	-	Text cleaning and normalization
+	-	TF-IDF vectorization (unigrams and bigrams)
+	-	Multiple ML models comparison
+	-	Interactive web application
+	-	Language switch (English / Arabic)
 
-3. **Feature Extraction**
-   - TF-IDF Vectorization
-   - Unigrams and Bigrams
+⸻
 
-4. **Model Training**
-   - Logistic Regression
+Machine Learning Pipeline
+	1.	Text cleaning (lowercasing, removing symbols and stopwords)
+	2.	Feature extraction using TF-IDF
+	3.	Train/Test split (80/20)
+	4.	Model training
+	5.	Model evaluation
+	6.	Model persistence for web usage
 
-5. **Evaluation**
-   - Accuracy score
-   - Precision, Recall, F1-score
-   - Confusion Matrix
+⸻
 
----
+Model Comparison (TF-IDF + ML)
 
-## 🛠 Technologies Used
+We compared several classical machine learning models using the same preprocessing pipeline.
 
-- Python 3
-- Pandas
-- NumPy
-- Scikit-learn
-- NLTK
-- Matplotlib
-- Seaborn
-- Joblib
-- Jupyter Notebook
+Model: Linear SVM (LinearSVC)
+Accuracy: 0.9951
+Precision (Real=1): 0.9953
+Recall (Real=1): 0.9943
+F1 Score: 0.9948
 
----
+Model: Logistic Regression
+Accuracy: 0.9891
+Precision (Real=1): 0.9866
+Recall (Real=1): 0.9903
+F1 Score: 0.9885
 
-## 📂 Project Structure
+Model: Multinomial Naive Bayes
+Accuracy: 0.9449
+Precision (Real=1): 0.9422
+Recall (Real=1): 0.9411
+F1 Score: 0.9417
 
-Fake-News-Detection-AI/
-│
-├── data/
-│   ├── Fake.csv
-│   └── True.csv
-│
-├── notebooks/
-│   └── 01_exploration.ipynb
-│
-├── src/
-│   ├── data/
-│   │   └── load_data.py
-│   ├── preprocessing/
-│   │   └── text_cleaning.py
-│   ├── models/
-│   │   └── train.py
-│   └── main.py
-│
-├── models_saved/
-│   ├── fake_news_model.pkl
-│   └── tfidf_vectorizer.pkl
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
+Best performing model: Linear SVM (LinearSVC)
 
----
+⸻
 
-## ▶️ How to Run the Project
+Web Application (Streamlit)
 
-1️⃣ Clone the repository
-```bash
-git clone https://github.com/your-username/fake-news-detection-ai.git
+The project includes an interactive web interface where users can:
+	-   Enter Title and Text (or either one)
+	-	Switch between English and Arabic
+	- 	Load example news articles
+	-	Clear inputs instantly
+	-	View prediction results as:
+	- 	Green circle representing Real probability
+	-	Red circle representing Fake probability
+
+To run the web app locally:
+streamlit run app.py
+
+⸻
+
+Dataset Setup
+
+Due to GitHub file size limits, the dataset files are not included in this repository.
+
+Please download the dataset manually and place the files as follows:
+
+data/Fake.csv
+data/True.csv
+
+Dataset source (Kaggle):
+https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset
+
+⸻
+
+▶️ How to Run the Project
+
+	1️⃣	Clone the repository
+git clone https://github.com/S-M-ELMADBOULY/fake-news-detection-ai.git
 cd fake-news-detection-ai
 
-
-2️⃣Create and activate a virtual environment
-
-```bash
+	2️⃣	Create and activate virtual environment
 python -m venv venv
-source venv/bin/activate   # macOS / Linux
+source venv/bin/activate
 
-
-3️⃣ Install dependencies
-```bash
+	3️⃣	Install dependencies
 pip install -r requirements.txt
 
+	4️⃣	Train the model
+Run the notebook:
+01_exploration.ipynb
 
-4️⃣ Run the training pipeline
-```bash
-python -m src.main
+This will generate:
+models_saved/fake_news_model.pkl
+models_saved/tfidf_vectorizer.pkl
 
+	5️⃣	Run the web interface
+streamlit run app.py
 
-📊 Model Performance
-	•	High accuracy on the test dataset
-	•	Strong precision and recall for both real and fake news
-	•	Confusion matrix shows balanced classification performance
+⸻
 
+Project Structure
 
-    Example Prediction
-    predict_news("Breaking: Scientists announce a miracle cure that works instantly!")
+Fake-News-Detection-AI
+app.py
+README.md
+requirements.txt
+.gitignore
+data/ (dataset – not tracked)
+models_saved/
+src/models/compare_models.py
+notebooks/01_exploration.ipynb
+venv/
 
-    Output
-      FAKE ❌
+⸻
 
+Future Improvements
+	-	Deploy the web app publicly
+    -	Add deep learning models (LSTM / Transformers)
+	-	Support more languages
+	-	Add explainability and feature importance
+	-	Add REST API support
 
+⸻
 
-
-
-📌 Future Improvements
-	•	Try advanced models (SVM, Random Forest)
-	•	Apply Deep Learning models (LSTM, BERT)
-	•	Build a Web Interface (Flask or Streamlit)
-	•	Integrate live news scraping
-
-
-
-👤 Author
+Author
 
 SOHIB ELMADBOULY
 Computer Engineering Student
-Interested in Artificial Intelligence and Machine Learning
+Interested in Artificial Intelligence, Machine Learning, and Cybersecurity
